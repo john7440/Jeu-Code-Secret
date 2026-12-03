@@ -1,54 +1,16 @@
-# 🔐 Jeu de devinette de code secret (Java)
+# Jeu du code secret
 
-Ce projet est un jeu en console développé en Java dans lequel le joueur doit deviner un code PIN à 4 chiffres généré aléatoirement. Après chaque tentative, le jeu fournit des indices pour aider le joueur à trouver le bon code.
+Jeu Java en console : le joueur dispose de dix essais pour deviner un code aléatoire de quatre chiffres. Les indices indiquent les chiffres bien placés, mal placés ou absents.
 
----
+## Jouer
 
-## 🎮 Fonctionnement
-
-- Un code secret de 4 chiffres (de 0 à 9) est généré aléatoirement.
-- Le joueur dispose de **10 essais** pour deviner le code.
-- Après chaque essai, le jeu affiche un retour :
-  - `X est correct et bien placé` — le chiffre est correct et bien positionné
-  - `X est correct mais mal placé` — le chiffre est correct mais mal positionné
-  - `X est incorrect` — le chiffre ne fait pas partie du code
-- L’essai est affiché sous forme masquée (ex : `1*3*`) pour indiquer les chiffres bien placés.
-
----
-
-## 🧑‍💻 Comment jouer
-
-1. Lancer le programme.
-2. Saisir un code à 4 chiffres sans espaces (ex : `1234`).
-3. Utiliser les indices pour affiner la prochaine tentative.
-4. Gagner en trouvant le bon code avant la fin des 10 essais !
-
----
-
-## 🛠 Fonctionnalités
-
-- Génération aléatoire du code
-- Validation des entrées (exactement 4 chiffres, pas de lettres ou symboles)
-- Système d’indices :
-  - Chiffres bien placés
-  - Chiffres mal placés
-  - Chiffres incorrects
-- Affichage masqué de l’essai
-- Compteur d’essais avec nombre restant
-
----
-
-## 📦 Prérequis
-
-- Java 8 ou version supérieure
-- Aucun framework ou bibliothèque externe requis
-
----
-
-## 🚀 Lancer le jeu
-
-Compiler et exécuter :
+Avec un JDK 8 ou plus récent, depuis la racine du dépôt :
 
 ```bash
-javac Main.java
-java Main
+javac -encoding UTF-8 -d out src/fr/ex/java/Main.java
+java -cp out fr.ex.java.Main
+```
+
+Saisir quatre chiffres, sans espaces, à chaque essai. Après la proposition, le jeu affiche les indices et une version masquée du code ; seuls les chiffres bien placés dans l’essai courant sont révélés. Après dix échecs, le programme affiche le code recherché.
+
+La validation de la saisie, le tirage du code et les indices sont dans [Main.java](src/fr/ex/java/Main.java), sans dépendance externe.
